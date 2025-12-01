@@ -1,0 +1,3 @@
+C:/Users/Come/OneDrive/Documents/AOC24/cmake-build-debug/CMakeFiles/AOC24.dir
+C:/Users/Come/OneDrive/Documents/AOC24/cmake-build-debug/CMakeFiles/edit_cache.dir
+C:/Users/Come/OneDrive/Documents/AOC24/cmake-build-debug/CMakeFiles/rebuild_cache.dir
