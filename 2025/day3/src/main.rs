@@ -5,7 +5,7 @@ use std::path::Path;
 const N_NUMBERS: usize = 12;
 
 fn main() {
-    let path = Path::new("day3.data");
+    let path = Path::new("src/day3.data");
     let file = File::open(&path).expect("Couldn't open file");
     let reader = io::BufReader::new(file);
 

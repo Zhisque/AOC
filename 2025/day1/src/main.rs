@@ -16,7 +16,7 @@ fn str_to_dirval(line: String) -> (Direction, Result<i32, String>) {
 }
 
 fn main() {
-    let path = Path::new("day1.data");
+    let path = Path::new("src/day1.data");
     let file = File::open(&path).expect("Couldn't open file");
     let reader = io::BufReader::new(file);
 
@@ -24,7 +24,7 @@ fn main() {
     let mut num = 0;
     let mut num2 = 0;
 
-    for (n_line, line) in reader.lines().enumerate() {
+    for (_n_line, line) in reader.lines().enumerate() {
         let line = line.expect("Error while reading a line");
         //println!("Ligne {}: {} ", n_line + 1, line);
         let (dir, result) = str_to_dirval(line);

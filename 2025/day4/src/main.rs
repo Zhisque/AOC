@@ -32,7 +32,7 @@ fn stencil(rolls: &Vec<Vec<bool>>, x: usize, y: usize) -> bool {
     val < 4
 }
 
-fn print_mat(mat: &Vec<Vec<bool>>) {
+fn _print_mat(mat: &Vec<Vec<bool>>) {
     for line in mat {
         for elem in line {
             print!("{} ", *elem as i32);
@@ -42,7 +42,7 @@ fn print_mat(mat: &Vec<Vec<bool>>) {
 }
 
 fn main() {
-    let path = Path::new("day4.data");
+    let path = Path::new("src/day4.data");
     let file = File::open(&path).expect("Couldn't open file");
     let reader = io::BufReader::new(file);
 
