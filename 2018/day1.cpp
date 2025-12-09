@@ -3,7 +3,7 @@
 #include <string>
 
 int main() {
-    std::string file_path = "../2018/day1.txt";
+    std::string file_path = "day1.txt";
     const int n_line = 1012, max_freq = 500000;
 
     std::ifstream file(file_path);
