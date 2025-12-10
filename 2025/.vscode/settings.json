@@ -1,5 +1,5 @@
 {
     "rust-analyzer.linkedProjects": [
-        "./day9/Cargo.toml"
+        "./day10/Cargo.toml"
     ]
 }
