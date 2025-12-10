@@ -3,11 +3,11 @@ use std::fs::File;
 use std::io::{self, BufRead};
 
 #[derive(Copy, Clone, PartialEq)]
-enum Color { Red, Green, X, White, WX, }
+enum Color { Red, Green, X, White, WX, Yellow, }
 #[derive(Clone)]
 struct Tile (Color, i32, i32);
 
-fn _rect_area(rect: &(i32, i32, i32, i32)) -> u64 {
+fn rect_area(rect: &(i32, i32, i32, i32)) -> u64 {
     ((rect.0 - rect.2).abs() as u64 + 1) * ((rect.1 - rect.3).abs() as u64 + 1)
 }
 
@@ -20,12 +20,12 @@ fn _part1(red_tiles: &Vec<(i32, i32)>) {
     }
 
     let max_rect = rects.iter()
-        .max_by_key(|þ| _rect_area(þ))
+        .max_by_key(|þ| rect_area(þ))
         .expect("Couldn't find max value");
-    println!("{:?} {}", max_rect, _rect_area(max_rect));
+    println!("{:?} {}", max_rect, rect_area(max_rect));
 }
 
-fn print_grid(grid: &Vec<Vec<Tile>>) {
+fn _print_grid(grid: &Vec<Vec<Tile>>) {
     println!("Printing grid: ");
     for line in grid {
         for tile in line {
@@ -35,6 +35,7 @@ fn print_grid(grid: &Vec<Vec<Tile>>) {
                 Color::X => print!("X"),
                 Color::White => print!(" "),
                 Color::WX => print!("·"),
+                Color::Yellow => print!("¤")
             }
         }
         println!()
@@ -86,7 +87,7 @@ fn unnested_loop(grid: &mut Vec<Vec<Tile>>, prev_pos: (usize, usize), tile: Tile
             if oob {
                 green_line = vec![Tile(Color::White, 0, 0); grid[0].len()];
                 red_line = (0..grid[0].len())
-                    .map(|i| { if i % 2 == 0 { Tile(Color::WX, i as i32, tile.2) } 
+                    .map(|i| { if i % 2 == 0 { Tile(Color::WX, grid[0][i].1, tile.2) } 
                                 else { Tile(Color::White, 0, 0) } }).collect();
             } else {
                 green_line = grid[new_pos.1-1].clone();
@@ -96,7 +97,7 @@ fn unnested_loop(grid: &mut Vec<Vec<Tile>>, prev_pos: (usize, usize), tile: Tile
                         Color::White => Color::WX,
                         Color::Green => Color::X,
                         _ => panic!("That shouldn't be there")
-                    }, grid[new_pos.1-1][0].1, tile.2);
+                    }, grid[0][i].1, tile.2);
                 }
             }
 
@@ -182,9 +183,51 @@ fn fill_green_1(grid: &mut Vec<Vec<Tile>>, new_pos: (usize, usize), prev_pos: (u
     }
 }
 
+fn repaint_grid(grid: &mut Vec<Vec<Tile>>) {
+    for line in grid[1..].iter_mut().step_by(2) {
+        let mut is_in = false;
+        for tile in (1..line.len()).step_by(2) {
+            if line[tile].0 != Color::White { panic!("You failed"); }
+            if line[tile-1].0 == Color::Green { is_in = !is_in; }
+            if is_in { line[tile].0 = Color::Yellow; }
+        }
+    }
+}
+
+fn get_rects(grid: &Vec<Vec<Tile>>) -> Vec<(i32, i32, i32, i32)> {
+    let mut rects: Vec<(i32, i32, i32, i32)> = Vec::new();
+    for s_line in (1..grid.len()).step_by(2) {
+        for s_col in (1..grid[s_line].len()).step_by(2) {
+            if grid[s_line][s_col].0 != Color::Yellow { continue; }
+            let mut e_line = s_line;
+            let mut max_col = grid[e_line].len()-2;
+            while e_line < grid.len() && grid[e_line][s_col].0 == Color::Yellow {
+                let mut e_col = s_col;
+                while e_col <= max_col && grid[e_line][e_col].0 == Color::Yellow {
+
+                    if (grid[s_line-1][s_col-1].0 == Color::Red && grid[e_line+1][e_col+1].0 == Color::Red) ||
+                        (grid[s_line-1][e_col+1].0 == Color::Red && grid[e_line+1][s_col-1].0 == Color::Red) {
+                            rects.push((grid[s_line-1][s_col-1].1, grid[s_line-1][s_col-1].2, grid[e_line+1][e_col+1].1, grid[e_line+1][e_col+1].2))
+                        }
+
+                    e_col += 2;
+                }
+                max_col = e_col - 2;
+                e_line += 2;
+            }
+        }
+    }
+    rects
+}
+
 fn part2(red_tiles: &Vec<(i32, i32)>) {
-    let grid = get_grid(red_tiles);
-    print_grid(&grid);
+    let mut grid = get_grid(red_tiles);
+    repaint_grid(&mut grid);
+    let rects = get_rects(&grid);
+    let max_rect = rects.iter()
+        .max_by_key(|ł| rect_area(ł))
+        .expect("Couldn't find max rect");
+    println!("{:?} of area {}", max_rect, rect_area(max_rect));
 }
 
 fn main() {
