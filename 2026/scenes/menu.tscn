@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://7i1h31em47gw"]
+
+[ext_resource type="Script" uid="uid://dlcxiee6st7ab" path="res://scenes/menu.gd" id="1_yqeox"]
+
+[sub_resource type="FontVariation" id="FontVariation_g4v7s"]
+variation_embolden = 1.29
+variation_transform = Transform2D(1.135, 0.37, -0.115, 1.095, 0, 0)
+
+[node name="Control" type="Control" unique_id=1387955295]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yqeox")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=538716588]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.23, 0.1196, 0.08280001, 1)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1011701083]
+z_index = 10
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -54.0
+offset_top = -150.0
+offset_right = 54.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=1087245762]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=31154852]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -126.0
+offset_top = 80.0
+offset_right = 127.0
+offset_bottom = 103.0
+grow_horizontal = 2
+theme_override_fonts/font = SubResource("FontVariation_g4v7s")
+theme_override_font_sizes/font_size = 40
+text = "AOC Y26: THE PATH TO GODOVIZ"
