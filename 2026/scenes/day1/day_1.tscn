@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dugpboienrehl"]
+
+[ext_resource type="Script" uid="uid://m60fda5urxhe" path="res://scenes/day1/day_1.gd" id="1_o4bru"]
+
+[node name="Day1" type="Node2D" unique_id=1074529552]
+script = ExtResource("1_o4bru")
+
+[node name="WaitTimer" type="Timer" parent="." unique_id=546399675]
+one_shot = true
+
+[node name="Label" type="Label" parent="." unique_id=715622627]
+modulate = Color(1, 1, 1, 0)
+offset_left = 129.0
+offset_top = 124.0
+offset_right = 1530.0
+offset_bottom = 220.0
+theme_override_font_sizes/font_size = 70
+text = "  ×    ×    = "
+
+[node name="Pos1" type="Node2D" parent="." unique_id=1542764354]
+position = Vector2(128, 174)
+
+[node name="Pos2" type="Node2D" parent="." unique_id=83536601]
+position = Vector2(241, 173)
+
+[node name="Pos3" type="Node2D" parent="." unique_id=377589777]
+position = Vector2(353, 173)
+
+[node name="Label2" type="Label" parent="." unique_id=581568700]
+modulate = Color(1, 1, 1, 0)
+offset_left = 117.0
+offset_top = 412.0
+offset_right = 1518.0
+offset_bottom = 508.0
+theme_override_font_sizes/font_size = 70
+text = "  ×    ×    = "
+
+[node name="Pos4" type="Node2D" parent="." unique_id=1916075228]
+position = Vector2(116, 462)
+
+[node name="Pos5" type="Node2D" parent="." unique_id=1129334751]
+position = Vector2(229, 461)
+
+[node name="Pos6" type="Node2D" parent="." unique_id=1746855257]
+position = Vector2(341, 461)
