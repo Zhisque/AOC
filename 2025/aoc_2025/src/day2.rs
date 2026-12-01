@@ -74,8 +74,7 @@ fn check_all(val1: u64, val2: u64, length: u32) -> u64 {
     }
 }
 
-fn main() {
-    let path = Path::new("src/day2.data");
+pub(crate) fn parts(path: &Path) {
     let file = File::open(&path).expect("Couldn't open file");
     let mut reader = io::BufReader::new(file);
     let mut buf = vec![];

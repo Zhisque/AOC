@@ -4,8 +4,7 @@ use std::path::Path;
 
 const N_NUMBERS: usize = 12;
 
-fn main() {
-    let path = Path::new("src/day3.data");
+pub(crate) fn parts(path: &Path) {
     let file = File::open(&path).expect("Couldn't open file");
     let reader = io::BufReader::new(file);
 

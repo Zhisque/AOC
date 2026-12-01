@@ -2,8 +2,7 @@ use std::fs::File;
 use std::io::{self, BufRead};
 use std::path::Path;
 
-fn main() {
-    let path = Path::new("src/day7.data");
+pub(crate) fn parts(path: &Path) {
     let file = File::open(&path).expect("Couldn't open file");
     let reader = io::BufReader::new(file);
     

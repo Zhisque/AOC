@@ -17,9 +17,8 @@ fn find_groups(jboxes: &Vec<Vec<i32>>) -> Vec<i32> {
     groups
 }
 
-fn main() {
+pub(crate) fn parts(path: &Path) {
     const N_ITER_BEFORE: usize = 1000;
-    let path = Path::new("src/day8.data");
     let file = File::open(path).expect("Couldn't open file");
     let reader = io::BufReader::new(file);
 

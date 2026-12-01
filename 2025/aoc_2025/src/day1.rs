@@ -15,8 +15,7 @@ fn str_to_dirval(line: String) -> (Direction, Result<i32, String>) {
     return (dir, val_opt.map_err(|e| e.to_string()))
 }
 
-fn main() {
-    let path = Path::new("src/day1.data");
+pub(crate) fn parts(path: &Path) {
     let file = File::open(&path).expect("Couldn't open file");
     let reader = io::BufReader::new(file);
 

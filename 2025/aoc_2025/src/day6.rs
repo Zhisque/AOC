@@ -2,8 +2,7 @@ use std::fs::File;
 use std::io::{self, BufRead};
 use std::path::Path;
 
-fn part1() {
-    let path = Path::new("src/day6.data");
+pub(crate) fn part1(path: &Path) {
     let file = File::open(&path).expect("Couldn't open file");
     let reader = io::BufReader::new(file);
 
@@ -47,8 +46,7 @@ fn part1() {
     println!("Grand total for part 1: {}", total);
 }
 
-fn part2() {
-    let path = Path::new("src/day6.data");
+pub(crate) fn part2(path: &Path) {
     let file = File::open(&path).expect("Couldn't open file");
     let reader = io::BufReader::new(file);
 
@@ -85,7 +83,7 @@ fn part2() {
     println!("Grand total for part 2: {}", total);
 }
 
-fn main() {
-    part1();
-    part2();
+pub(crate) fn parts(path: &Path) {
+    part1(path);
+    part2(path);
 }

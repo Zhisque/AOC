@@ -230,8 +230,7 @@ fn part2(red_tiles: &Vec<(i32, i32)>) {
     println!("{:?} of area {}", max_rect, rect_area(max_rect));
 }
 
-fn main() {
-    let path = Path::new("src/day9.data");
+pub(crate) fn parts(path: &Path) {
     let file = File::open(path).expect("Couldn't open file");
     let reader = io::BufReader::new(file);
 

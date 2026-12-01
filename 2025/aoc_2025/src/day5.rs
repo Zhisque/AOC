@@ -6,8 +6,7 @@ fn in_range(val: u64, range: (u64, u64)) -> bool {
     val >= range.0 && val <= range.1
 }
 
-fn main() {
-    let path = Path::new("src/day5.data");
+pub(crate) fn parts(path: &Path) {
     let file = File::open(&path).expect("Couldn't open file");
     let reader = io::BufReader::new(file);
 
