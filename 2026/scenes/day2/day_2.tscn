@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://rgutbtvoj35i"]
+
+[ext_resource type="Script" uid="uid://buhsnghvq27a3" path="res://scenes/day2/day_2.gd" id="1_hi1r7"]
+[ext_resource type="Texture2D" uid="uid://cipr7y3hr0m6c" path="res://icon.svg" id="2_srqxb"]
+
+[node name="Node2D" type="Node2D" unique_id=858187238]
+script = ExtResource("1_hi1r7")
+
+[node name="Destination" type="Node2D" parent="." unique_id=1038318694]
+position = Vector2(563, 474)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1283978394]
+z_index = 10
+position = Vector2(220, 180)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_srqxb")
+
+[node name="Path" type="Node2D" parent="." unique_id=1313096304]
+position = Vector2(218, 230)
+
+[node name="Label" type="Label" parent="." unique_id=974907637]
+modulate = Color(1, 1, 1, 0)
+offset_left = 48.0
+offset_top = 444.0
+offset_right = 395.0
+offset_bottom = 540.0
+theme_override_font_sizes/font_size = 70
+text = "Traveled : "
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1870965623]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 89.0
+offset_top = 580.0
+offset_right = 1053.0
+offset_bottom = 607.0
+grow_horizontal = 2
+grow_vertical = 0
+max_value = 1.0
+step = 0.001
