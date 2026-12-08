@@ -1,0 +1,48 @@
+[gd_resource type="VisualShader" format=3 uid="uid://cdurapyf0jwop"]
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_xwdsi"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeCompare" id="VisualShaderNodeCompare_xwdsi"]
+output_port_for_preview = 0
+function = 2
+
+[sub_resource type="VisualShaderNodeSwitch" id="VisualShaderNodeSwitch_3spi6"]
+output_port_for_preview = 0
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_4asfp"]
+constant = 0.5
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_nvbak"]
+constant = 1.0
+
+[sub_resource type="VisualShaderNodeColorFunc" id="VisualShaderNodeColorFunc_cjj7f"]
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_xpoog"]
+constant = 0.321
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_afmgv"]
+expanded_output_ports = [0]
+input_name = "color"
+
+[resource]
+mode = 1
+flags/light_only = false
+nodes/vertex/0/position = Vector2(490, -110)
+nodes/fragment/2/node = SubResource("VisualShaderNodeCompare_xwdsi")
+nodes/fragment/2/position = Vector2(-690, 120)
+nodes/fragment/3/node = SubResource("VisualShaderNodeSwitch_3spi6")
+nodes/fragment/3/position = Vector2(-270, 200)
+nodes/fragment/4/node = SubResource("VisualShaderNodeFloatConstant_4asfp")
+nodes/fragment/4/position = Vector2(-770, 530)
+nodes/fragment/5/node = SubResource("VisualShaderNodeFloatConstant_nvbak")
+nodes/fragment/5/position = Vector2(-520, 530)
+nodes/fragment/6/node = SubResource("VisualShaderNodeColorFunc_cjj7f")
+nodes/fragment/6/position = Vector2(-1080, 210)
+nodes/fragment/7/node = SubResource("VisualShaderNodeFloatConstant_xpoog")
+nodes/fragment/7/position = Vector2(-980, 360)
+nodes/fragment/9/node = SubResource("VisualShaderNodeInput_afmgv")
+nodes/fragment/9/position = Vector2(-1490, 200)
+nodes/fragment/10/node = SubResource("VisualShaderNodeFloatOp_xwdsi")
+nodes/fragment/10/position = Vector2(80, 490)
+nodes/fragment/connections = PackedInt32Array(2, 0, 3, 0, 4, 0, 3, 1, 5, 0, 3, 2, 6, 0, 2, 0, 7, 0, 2, 1, 9, 0, 6, 0, 3, 0, 10, 0, 10, 0, 0, 1, 9, 4, 10, 1)

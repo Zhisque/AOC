@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://cvqjqsy726j8r"]
+
+[ext_resource type="Script" uid="uid://c315c5wdrmta6" path="res://scenes/day3/day_3.gd" id="1_rouw4"]
+[ext_resource type="Texture2D" uid="uid://cipr7y3hr0m6c" path="res://icon.svg" id="2_va0xg"]
+[ext_resource type="Shader" uid="uid://cdurapyf0jwop" path="res://scenes/day3/day_3_shader.tres" id="3_is4mp"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_is4mp"]
+texture = ExtResource("2_va0xg")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_emnyv"]
+tile_size = Vector2i(128, 128)
+sources/0 = SubResource("TileSetAtlasSource_is4mp")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_emnyv"]
+shader = ExtResource("3_is4mp")
+
+[node name="Day3" type="Node2D" unique_id=1151438003]
+script = ExtResource("1_rouw4")
+
+[node name="Timer" type="Timer" parent="." unique_id=1543853058]
+wait_time = 0.05
+autostart = true
+
+[node name="Title" type="Label" parent="." unique_id=968414461]
+anchors_preset = -1
+anchor_right = 0.34500003
+anchor_bottom = 0.34300002
+offset_left = 786.0
+offset_top = 36.0
+offset_right = 1363.0
+offset_bottom = 429.0
+theme_override_font_sizes/font_size = 70
+text = "Gridded :
+
+
+   Total :"
+
+[node name="Label" type="Label" parent="." unique_id=638827460]
+anchors_preset = -1
+anchor_right = 0.34500003
+anchor_bottom = 0.34300002
+offset_left = 799.0
+offset_top = 174.0
+offset_right = 1108.0
+offset_bottom = 270.0
+theme_override_font_sizes/font_size = 70
+text = "0"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1447461311]
+anchors_preset = -1
+anchor_right = 0.34500003
+anchor_bottom = 0.34300002
+offset_left = 799.0
+offset_top = 463.0
+offset_right = 1108.0
+offset_bottom = 270.0
+theme_override_font_sizes/font_size = 70
+text = "0"
+horizontal_alignment = 1
+
+[node name="Forest" type="Node2D" parent="." unique_id=56273278]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Forest" unique_id=1854555951]
+tile_set = SubResource("TileSet_emnyv")
+
+[node name="128px" type="Node2D" parent="Forest" unique_id=103848172]
+visible = false
+position = Vector2(64, 64)
+scale = Vector2(128, 128)
+
+[node name="Square" type="Node2D" parent="Forest/128px" unique_id=871381082]
+
+[node name="Sprite2D" type="Sprite2D" parent="Forest/128px/Square" unique_id=1715328824]
+material = SubResource("ShaderMaterial_emnyv")
+position = Vector2(0.5, 0.5)
+scale = Vector2(0.008, 0.008)
+texture = ExtResource("2_va0xg")

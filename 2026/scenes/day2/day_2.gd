@@ -41,7 +41,8 @@ func _ready() -> void:
 		dest_sprites[nextnum].visible = true
 		
 		var tween = create_tween()
-		tween.tween_property($Path, "position:x", -length * Δ + γ, .01 * dx)
+		tween.tween_property($Path, "position:x", -length * Δ + γ, .05 * dx)
+		tween.tween_interval(.1)
 		await tween.finished
 		
 		for s in path_sprites:
