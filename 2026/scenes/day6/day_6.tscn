@@ -8,30 +8,3 @@ script = ExtResource("1_gtgcp")
 [node name="GraphEdit" type="GraphEdit" parent="." unique_id=1955336789]
 offset_right = 1157.0
 offset_bottom = 604.0
-connections = Array[Dictionary]([{
-"from_node": &"GraphNode",
-"from_port": 0,
-"keep_alive": true,
-"to_node": &"GraphNode2",
-"to_port": 0
-}])
-
-[node name="GraphNode" type="GraphNode" parent="GraphEdit" unique_id=2089987252]
-layout_mode = 0
-offset_left = 69.0
-offset_top = 85.0
-offset_right = 135.0
-offset_bottom = 140.0
-mouse_filter = 1
-position_offset = Vector2(69, 85)
-title = "syc"
-
-[node name="GraphNode2" type="GraphNode" parent="GraphEdit" unique_id=110539358]
-layout_mode = 0
-offset_left = 447.0
-offset_top = 148.0
-offset_right = 506.0
-offset_bottom = 203.0
-mouse_filter = 1
-position_offset = Vector2(447, 148)
-title = "test"
